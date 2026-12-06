@@ -1,1 +1,190 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Downloader - Video Downloader</title>
+<meta name="description" content="Social media video link helper for Facebook, Instagram and TikTok.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f5f6ff;
+ color:#20213a;
+}
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:white;
+}
+.logo{font-size:23px;font-weight:800;color:#6745dc}
+nav a{margin-left:18px;color:#555;text-decoration:none}
+.hero{
+ text-align:center;
+ padding:75px 18px 55px;
+ background:linear-gradient(135deg,#6745dc,#a34be9);
+ color:white;
+}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{font-size:16px;line-height:1.6}
+.panel{
+ max-width:680px;
+ margin:-25px auto 40px;
+ padding:28px;
+ background:white;
+ border-radius:18px;
+ box-shadow:0 12px 40px #25205c18;
+ position:relative;
+}
+.platforms{
+ display:flex;justify-content:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:22px;
+}
+.platform{
+ padding:11px 17px;border-radius:10px;
+ background:#f0edff;font-weight:bold;
+}
+input{
+ width:100%;padding:17px;
+ border:1px solid #ddd;
+ border-radius:10px;font-size:15px;
+ outline:none;
+}
+button{
+ width:100%;padding:16px;margin-top:14px;
+ border:0;border-radius:10px;
+ background:#7049df;color:white;
+ font-size:17px;font-weight:bold;
+ cursor:pointer;
+}
+button:hover{background:#5734c4}
+#message{
+ margin-top:16px;text-align:center;
+ line-height:1.6;color:#555;
+}
+.info{
+ max-width:850px;margin:40px auto;
+ padding:15px 22px;text-align:center;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:16px;margin-top:25px;
+}
+.card{
+ background:white;padding:22px;
+ border-radius:14px;
+}
+footer{
+ text-align:center;padding:30px;
+ background:white;color:#777;
+}
+@media(max-width:600px){
+ .hero h1{font-size:29px}
+ .cards{grid-template-columns:1fr}
+ nav a{margin-left:8px;font-size:13px}
+ .panel{margin: -20px 14px 30px;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">SocialDown</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <h1>Social Video Downloader</h1>
+ <p>Simple video link helper for Facebook, Instagram & TikTok.</p>
+</section>
+
+<main>
+<div class="panel">
+ <div class="platforms">
+  <div class="platform">Facebook</div>
+  <div class="platform">Instagram</div>
+  <div class="platform">TikTok</div>
+ </div>
+
+ <input id="videoUrl"
+ type="url"
+ placeholder="Paste your video URL here..."
+ aria-label="Video URL">
+
+ <button onclick="processVideo()">Get Video</button>
+
+ <div id="message">
+ Paste a supported public video URL to continue.
+ </div>
+</div>
+
+<section class="info" id="about">
+ <h2>How to use?</h2>
+ <div class="cards">
+  <div class="card">
+   <h3>01. Copy Link</h3>
+   <p>Copy a link to content you own or have permission to download.</p>
+  </div>
+  <div class="card">
+   <h3>02. Paste Link</h3>
+   <p>Paste the video URL into the input box.</p>
+  </div>
+  <div class="card">
+   <h3>03. Get Video</h3>
+   <p>Continue when an authorized download service is connected.</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ © 2026 SocialDown. All rights reserved.
+</footer>
+
+<script>
+async function processVideo(){
+ const input=document.getElementById("videoUrl");
+ const message=document.getElementById("message");
+ const url=input.value.trim();
+
+ let parsed;
+ try{
+  parsed=new URL(url);
+ }catch(e){
+  message.textContent="Please enter a valid URL.";
+  return;
+ }
+
+ const host=parsed.hostname.toLowerCase().replace(/^www\./,"");
+ let platform="";
+
+ if(host==="facebook.com" || host==="fb.watch" ||
+    host.endsWith(".facebook.com")){
+  platform="Facebook";
+ }else if(host==="instagram.com" ||
+          host.endsWith(".instagram.com")){
+  platform="Instagram";
+ }else if(host==="tiktok.com" ||
+          host.endsWith(".tiktok.com")){
+  platform="TikTok";
+ }else{
+  message.textContent="This platform is not supported.";
+  return;
+ }
+
+ message.textContent=platform+
+ " link detected. Download service is not connected yet. "+
+ "The next step is connecting an authorized backend.";
+}
+</script>
+
+</body>
+</html>
