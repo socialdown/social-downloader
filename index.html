@@ -1,17 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SocialDown - Video Downloader</title>
-<meta name="description" content="Download videos from direct MP4 and WebM links with SocialDown.">
+<meta name="description" content="Open and save direct video links with SocialDown.">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:#222;background:#f6f7fb}
 header{background:#fff;border-bottom:1px solid #eee;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:25px;font-weight:bold;color:#6845d8}
-nav a{color:#555;text-decoration:none;margin-left:22px;font-size:14px}
+nav a{color:#555;text-decoration:none;margin-left:20px;font-size:14px}
 .hero{text-align:center;background:#fff;padding:65px 15px 42px}
 .hero h1{font-size:36px;margin:0 0 18px}
 .hero p{color:#888;line-height:1.7}
@@ -23,30 +23,31 @@ nav a{color:#555;text-decoration:none;margin-left:22px;font-size:14px}
 .input-row{display:flex;border:1px solid #ddd;border-radius:12px;overflow:hidden;margin-bottom:18px}
 input{flex:1;min-width:0;padding:18px;border:0;outline:none;font-size:15px}
 .paste{border:0;padding:0 22px;background:#eee9ff;color:#6845d8;font-weight:bold;cursor:pointer}
-.download{width:100%;padding:18px;border:0;border-radius:11px;background:#6845d8;color:white;font-size:17px;font-weight:bold;cursor:pointer}
-.download:disabled{opacity:.6;cursor:wait}
-.message{margin-top:20px;color:#777;line-height:1.5}
+.action{width:100%;padding:18px;border:0;border-radius:11px;background:#6845d8;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+.action:disabled{opacity:.5}
+.secondary{margin-top:12px;background:#eee9ff;color:#6845d8}
+.message{margin-top:20px;color:#777;line-height:1.6}
 .preview{display:none;margin-top:22px}
-.preview video{width:100%;max-height:350px;border-radius:12px;background:#111}
-.steps{padding:45px 0;text-align:center}
+video{width:100%;max-height:350px;border-radius:12px;background:#111}
+.steps{text-align:center;padding:45px 0}
 .steps h2{font-size:27px}
 .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
 .step{background:#fff;padding:25px 15px;border-radius:14px;line-height:1.6}
-.step h3{margin-top:0}
 .notice{background:#fff9e6;border:1px solid #f1e6b9;padding:18px;border-radius:12px;color:#796a3e;font-size:14px;line-height:1.6}
 footer{text-align:center;background:#fff;padding:30px;color:#888;margin-top:35px}
 footer a{color:#6845d8;text-decoration:none;margin:0 10px}
 @media(max-width:650px){
- header{padding:16px 5%}
- nav a{margin-left:10px;font-size:12px}
- .hero h1{font-size:27px}
- .panel{padding:24px 16px}
- .step-grid{grid-template-columns:1fr}
- .input-row input{padding:15px 10px;font-size:13px}
- .paste{padding:0 13px}
+header{padding:16px 5%}
+nav a{margin-left:9px;font-size:12px}
+.hero h1{font-size:27px}
+.panel{padding:24px 16px}
+.step-grid{grid-template-columns:1fr}
+input{padding:15px 10px;font-size:13px}
+.paste{padding:0 13px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -60,55 +61,65 @@ footer a{color:#6845d8;text-decoration:none;margin:0 10px}
 
 <section class="hero" id="home">
  <h1>Social Media Video Downloader</h1>
- <p>Download helper for Facebook, Instagram and TikTok.<br>
- Simple, fast and easy to use.</p>
+ <p>Simple video link helper for Facebook, Instagram and TikTok.<br>
+ Open and save direct video links easily.</p>
 </section>
 
 <main class="main">
- <section class="panel">
-  <div class="platforms">
-   <button class="platform active" data-platform="Facebook">Facebook</button>
-   <button class="platform" data-platform="Instagram">Instagram</button>
-   <button class="platform" data-platform="TikTok">TikTok</button>
-  </div>
 
-  <div class="input-row">
-   <input id="videoUrl" type="url" placeholder="Paste direct MP4 or WebM video link here...">
-   <button class="paste" id="pasteBtn">Paste</button>
-  </div>
+<section class="panel">
 
-  <button class="download" id="downloadBtn">Download Video</button>
-  <div class="message" id="message">Paste a direct MP4 or WebM video link to continue.</div>
-
-  <div class="preview" id="preview">
-   <video id="videoPreview" controls playsinline></video>
-  </div>
- </section>
-
- <section class="steps" id="how">
-  <h2>How to Download?</h2>
-  <p>Three simple steps to use SocialDown.</p>
-  <div class="step-grid">
-   <div class="step">
-    <h3>01. Copy Link</h3>
-    <p>Copy a direct video link that you own or have permission to download.</p>
-   </div>
-   <div class="step">
-    <h3>02. Paste Link</h3>
-    <p>Paste your MP4 or WebM video URL into the box above.</p>
-   </div>
-   <div class="step">
-    <h3>03. Download</h3>
-    <p>Preview your video and press Download Video.</p>
-   </div>
-  </div>
- </section>
-
- <div class="notice" id="about">
-  <strong>Important:</strong> Only download content that you own or have permission to download.
-  Private or restricted content is not supported.
-  Social media post links are not supported by this direct-link version.
+ <div class="platforms">
+  <button class="platform active" data-platform="Facebook">Facebook</button>
+  <button class="platform" data-platform="Instagram">Instagram</button>
+  <button class="platform" data-platform="TikTok">TikTok</button>
  </div>
+
+ <div class="input-row">
+  <input id="videoUrl" type="url" placeholder="Paste direct MP4 or WebM link here...">
+  <button class="paste" id="pasteBtn">Paste</button>
+ </div>
+
+ <button class="action" id="previewBtn">Preview Video</button>
+ <button class="action secondary" id="openBtn" disabled>Open Video / Save</button>
+
+ <div class="message" id="message">
+ Paste a direct MP4 or WebM video link to continue.
+ </div>
+
+ <div class="preview" id="preview">
+  <video id="videoPlayer" controls playsinline></video>
+ </div>
+
+</section>
+
+<section class="steps" id="how">
+ <h2>How to Use SocialDown?</h2>
+ <p>Three simple steps.</p>
+
+ <div class="step-grid">
+  <div class="step">
+   <h3>01. Copy Link</h3>
+   <p>Copy a direct video link that you own or have permission to use.</p>
+  </div>
+  <div class="step">
+   <h3>02. Paste Link</h3>
+   <p>Paste the MP4 or WebM video URL into the box.</p>
+  </div>
+  <div class="step">
+   <h3>03. Open Video</h3>
+   <p>Preview the video or open it in your browser to save it.</p>
+  </div>
+ </div>
+</section>
+
+<div class="notice" id="about">
+ <strong>Important:</strong>
+ Only use videos that you own or have permission to download.
+ Private or restricted content is not supported.
+ Social media post links are not directly supported in this version.
+</div>
+
 </main>
 
 <footer>
@@ -120,107 +131,87 @@ footer a{color:#6845d8;text-decoration:none;margin:0 10px}
 
 <script>
 const input = document.getElementById("videoUrl");
-const button = document.getElementById("downloadBtn");
+const previewBtn = document.getElementById("previewBtn");
+const openBtn = document.getElementById("openBtn");
 const message = document.getElementById("message");
 const preview = document.getElementById("preview");
-const video = document.getElementById("videoPreview");
+const player = document.getElementById("videoPlayer");
+
+let currentVideoUrl = "";
 let selectedPlatform = "Facebook";
 
-document.querySelectorAll(".platform").forEach(item => {
- item.addEventListener("click", () => {
-  document.querySelectorAll(".platform").forEach(btn => btn.classList.remove("active"));
-  item.classList.add("active");
-  selectedPlatform = item.dataset.platform;
+document.querySelectorAll(".platform").forEach(button => {
+ button.addEventListener("click", () => {
+  document.querySelectorAll(".platform").forEach(item => {
+   item.classList.remove("active");
+  });
+  button.classList.add("active");
+  selectedPlatform = button.dataset.platform;
  });
 });
 
 document.getElementById("pasteBtn").addEventListener("click", async () => {
  try {
   input.value = await navigator.clipboard.readText();
-  message.textContent = "Link pasted. Press Download Video.";
- } catch (error) {
+  message.textContent = "Link pasted. Press Preview Video.";
+ } catch(error) {
   message.textContent = "Please paste your video link into the box.";
  }
 });
 
+function checkVideoUrl(value) {
+ try {
+  const url = new URL(value);
+  if(url.protocol !== "https:" && url.protocol !== "http:") return false;
+
+  const path = url.pathname.toLowerCase();
+  return path.endsWith(".mp4") || path.endsWith(".webm");
+ } catch(error) {
+  return false;
+ }
+}
+
 input.addEventListener("input", () => {
+ currentVideoUrl = "";
+ openBtn.disabled = true;
  preview.style.display = "none";
- video.pause();
- video.removeAttribute("src");
- message.textContent = "Press Download Video to check your link.";
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+ message.textContent = "Press Preview Video to check your link.";
 });
 
-button.addEventListener("click", async () => {
+previewBtn.addEventListener("click", () => {
  const value = input.value.trim();
 
- if (!value) {
+ if(!value) {
   message.textContent = "Please paste a video link first.";
   return;
  }
 
- let url;
- try {
-  url = new URL(value);
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-   throw new Error();
-  }
- } catch {
-  message.textContent = "Please enter a valid video URL.";
+ if(!checkVideoUrl(value)) {
+  message.textContent = "Please enter a direct MP4 or WebM video URL. Social media post links are not supported.";
   return;
  }
 
- const path = url.pathname.toLowerCase();
- let extension = "";
+ currentVideoUrl = value;
+ player.src = value;
+ preview.style.display = "block";
+ openBtn.disabled = false;
+ message.textContent = "Video link accepted. Try playing the preview or open the video.";
+});
 
- if (path.endsWith(".mp4")) extension = ".mp4";
- if (path.endsWith(".webm")) extension = ".webm";
+openBtn.addEventListener("click", () => {
+ if(!currentVideoUrl) return;
 
- if (!extension) {
-  message.textContent = "Only direct MP4 and WebM links are supported. Social media post links are not supported.";
-  return;
- }
+ window.open(currentVideoUrl, "_blank", "noopener,noreferrer");
+ message.textContent = "Video opened in a new tab. Use your browser's download or save option if available.";
+});
 
- button.disabled = true;
- button.textContent = "Checking...";
- message.textContent = "Checking video link...";
- preview.style.display = "none";
- video.pause();
- video.removeAttribute("src");
-
- try {
-  const response = await fetch(url.href);
-
-  if (!response.ok) {
-   throw new Error("The video server did not allow this request.");
-  }
-
-  const blob = await response.blob();
-
-  if (!blob.type.startsWith("video/") && blob.size === 0) {
-   throw new Error("No video data was received.");
-  }
-
-  const objectUrl = URL.createObjectURL(blob);
-  video.src = objectUrl;
-  preview.style.display = "block";
-
-  const link = document.createElement("a");
-  link.href = objectUrl;
-  link.download = "socialdown-video" + extension;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  message.textContent = "Your download has started!";
-  setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-
- } catch (error) {
-  message.textContent = "Download failed. The video server may block browser access (CORS). Try another direct video link.";
- } finally {
-  button.disabled = false;
-  button.textContent = "Download Video";
- }
+player.addEventListener("error", () => {
+ message.textContent = "Preview could not load. The video host may block playback. Try Open Video / Save.";
 });
 </script>
+
 </body>
 </html>
