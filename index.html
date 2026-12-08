@@ -386,38 +386,58 @@ async function processVideo(){
     return;
   }
 
-  message.textContent="Checking link with SocialDown API...";
-  preview.style.display="none";
+message.textContent = "Checking video link...";
+preview.style.display = "none";
 
-  const button=document.querySelector(".download-btn");
-  button.disabled=true;
-  button.textContent="Checking...";
+const button = document.querySelector(".download-btn");
+button.disabled = true;
+button.textContent = "Processing...";
 
-  try{
-    const response=await fetch(API_URL+"/api/check",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({url:value})
-    });
-    const result=await response.json();
+try {
+  const videoUrl = new URL(value);
 
-    if(!response.ok || !result.success){
-      throw new Error(result.message || "The API could not verify this link.");
-    }
-
-    platformName.textContent=result.platform+" link detected!";
-    preview.style.display="block";
-    preview.querySelector("p").textContent=result.notice ||
-      "The link was checked, but a download service is not connected yet.";
-    message.textContent=result.message || "Link checked successfully.";
-  }catch(error){
-    message.textContent="API error: "+error.message+" Please try again later.";
-    preview.style.display="none";
-  }finally{
-    button.disabled=false;
-    button.textContent="Download Video";
+  if (!["http:", "https:"].includes(videoUrl.protocol)) {
+    throw new Error("Invalid video link.");
   }
+
+  const extension = videoUrl.pathname.toLowerCase();
+
+  if (!extension.endsWith(".mp4") &&
+      !extension.endsWith(".webm")) {
+    throw new Error("Please use a direct MP4 or WebM video link.");
+  }
+
+  const response = await fetch(videoUrl.href);
+
+  if (!response.ok) {
+    throw new Error("Video could not be downloaded.");
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = "socialdown-video" +
+    (extension.endsWith(".webm") ? ".webm" : ".mp4");
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+
+  message.textContent = "Download started!";
+
+} catch (error) {
+  message.textContent =
+    error.message +
+    " The video host may block direct downloads (CORS).";
+} finally {
+  button.disabled = false;
+  button.textContent = "Download Video";
 }
+
 </script>
  
 </body>
